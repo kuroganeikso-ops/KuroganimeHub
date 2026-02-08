@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KurogaAnimeHub - Streaming Anime Terlengkap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-red: #e63946;
+            --primary-purple: #7209b7;
+            --primary-white: #ffffff;
+            --dark-bg: #0f0f1e;
+            --darker-bg: #070710;
+            --card-bg: #1a1a2e;
+            --gradient: linear-gradient(135deg, #e63946 0%, #7209b7 100%);
+            --gradient-reverse: linear-gradient(135deg, #7209b7 0%, #e63946 100%);
+            --text-light: #f8f9fa;
+            --text-gray: #adb5bd;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animasi background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-1000px) rotate(720deg); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--darker-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(15, 15, 30, 0.95);
+            padding: 18px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-red);
+            box-shadow: 0 5px 20px rgba(230, 57, 70, 0.2);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            color: var(--primary-red);
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(230, 57, 70, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 80%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+            background: rgba(230, 57, 70, 0.1);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-white);
+            background: var(--gradient);
+            box-shadow: 0 5px 15px rgba(114, 9, 183, 0.4);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .level-badge {
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            cursor: pointer;
+            animation: badgeGlow 3s infinite alternate;
+        }
+
+        @keyframes badgeGlow {
+            0% { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); }
+            100% { box-shadow: 0 4px 15px rgba(230, 57, 70, 0.5); }
+        }
+
+        .level-basic {
+            background: linear-gradient(135deg, #4a4a4a, #2a2a2a);
+            color: var(--text-light);
+        }
+
+        .level-premium {
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+        }
+
+        .level-vip {
+            background: linear-gradient(135deg, #9c27b0, #673ab7);
+            color: white;
+        }
+
+        .login-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(114, 9, 183, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(114, 9, 183, 0.6);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 15, 30, 0.9), rgba(15, 15, 30, 0.9)), url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 0 0 30px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .search-box {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-box input {
+            flex-grow: 1;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--darker-bg);
+        }
+
+        .search-box button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 0 35px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box button:hover {
+            background: var(--gradient-reverse);
+            transform: scale(1.05);
+        }
+
+        /* Anime Sections */
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        .section-title i {
+            color: var(--primary-red);
+            font-size: 2rem;
+        }
+
+        .anime-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 70px;
+        }
+
+        .anime-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(230, 57, 70, 0.1);
+        }
+
+        .anime-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(230, 57, 70, 0.3);
+            border-color: var(--primary-red);
+        }
+
+        .anime-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            z-index: 2;
+        }
+
+        .anime-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .anime-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .anime-info {
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .anime-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 700;
+        }
+
+        .anime-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .anime-type {
+            background: var(--gradient);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .watch-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--primary-red);
+            border: 2px solid var(--primary-red);
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .watch-btn:hover {
+            background: var(--primary-red);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.4);
+        }
+
+        /* Level Comparison */
+        .level-comparison {
+            background: rgba(26, 26, 46, 0.7);
+            padding: 50px;
+            border-radius: 20px;
+            margin: 60px 0;
+            border: 2px solid rgba(114, 9, 183, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .level-comparison h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .level-cards {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .level-card {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            max-width: 350px;
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-purple);
+        }
+
+        .level-card.featured {
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.3);
+        }
+
+        .level-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .level-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 20px 0;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .level-features {
+            list-style: none;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .level-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .level-features li i {
+            color: var(--primary-red);
+        }
+
+        .upgrade-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .upgrade-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(114, 9, 183, 0.5);
+        }
+
+        /* Login Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(230, 57, 70, 0.3);
+            border: 2px solid var(--primary-red);
+            position: relative;
+            animation: modalSlide 0.5s;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header h2 {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-red);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(230, 57, 70, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.2);
+        }
+
+        .level-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .level-option {
+            flex: 1;
+            text-align: center;
+            padding: 20px 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .level-option.selected {
+            border-color: var(--primary-red);
+            background: rgba(230, 57, 70, 0.1);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .level-option h4 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .level-option p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gradient-reverse);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(114, 9, 183, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--darker-bg);
+            padding: 60px 0 30px;
+            margin-top: 80px;
+            border-top: 2px solid var(--primary-red);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-red);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .level-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .level-card {
+                max-width: 500px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .anime-grid {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                gap: 20px;
+            }
+            
+            .level-options {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                gap: 10px;
+            }
+            
+            .login-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .level-badge {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-ghost logo-icon"></i>
+                    <h1 class="logo-text">KurogaAnimeHub</h1>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#" class="active" id="home-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#" id="series-link"><i class="fas fa-tv"></i> Series</a></li>
+                    <li><a href="#" id="movies-link"><i class="fas fa-film"></i> Movies</a></li>
+                    <li><a href="#" id="trending-link"><i class="fas fa-fire"></i> Trending</a></li>
+                    <li><a href="#" id="levels-link"><i class="fas fa-crown"></i> Level</a></li>
+                </ul>
+                
+                <div class="user-info">
+                    <div class="level-badge level-basic" id="user-level">Basic</div>
+                    <button class="login-btn" id="login-btn">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Stream Anime Terlengkap</h2>
+                    <p>Temukan ribuan judul anime series dan movie dengan kualitas terbaik di KurogaAnimeHub. Nikmati pengalaman menonton tanpa batas dengan berbagai level akses eksklusif.</p>
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="Cari anime favorit kamu...">
+                        <button><i class="fas fa-search"></i> Cari</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <!-- Popular Anime Section -->
+            <section id="popular-anime">
+                <h2 class="section-title"><i class="fas fa-fire"></i> Anime Terpopuler</h2>
+                <div class="anime-grid" id="anime-grid">
+                    <!-- Anime cards akan digenerate oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- Latest Series Section -->
+            <section id="latest-series">
+                <h2 class="section-title"><i class="fas fa-tv"></i> Series Terbaru</h2>
+                <div class="anime-grid" id="series-grid">
+                    <!-- Series cards akan digenerate oleh JavaScript -->
+                </div>
+            </section>
+
+            <!-- Anime Movies Section -->
+            <section id="anime-movies">
+                <h2 class="section-title"><i class="fas fa-film"></i> Anime Movies</h2>
+                <div class="anime-grid" id="movies-grid">
+                    <!-- Movie cards akan digenerate oleh JavaScript -->
+                </div>
+            </section>
+            
+            <!-- Level Comparison Section -->
+            <section class="level-comparison" id="level-section">
+                <h2><i class="fas fa-crown"></i> Pilih Level Akses Anda</h2>
+                <div class="level-cards">
+                    <div class="level-card">
+                        <h3>Basic</h3>
+                        <div class="level-price">GRATIS</div>
+                        <ul class="level-features">
+                            <li><i class="fas fa-check"></i> Akses terbatas ke konten</li>
+                            <li><i class="fas fa-check"></i> Kualitas video 720p</li>
+                            <li><i class="fas fa-check"></i> Iklan selama streaming</li>
+                            <li><i class="fas fa-times"></i> Tidak bisa download</li>
+                            <li><i class="fas fa-times"></i> Tidak ada akses awal</li>
+                        </ul>
+                        <button class="upgrade-btn" data-level="basic">Pilih Level Ini</button>
+                    </div>
+                    
+                    <div class="level-card featured">
+                        <h3>Premium</h3>
+                        <div class="level-price">Rp 49k<span>/bulan</span></div>
+                        <ul class="level-features">
+                            <li><i class="fas fa-check"></i> Akses ke semua series</li>
+                            <li><i class="fas fa-check"></i> Kualitas video 1080p</li>
+                            <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                            <li><i class="fas fa-check"></i> Bisa download</li>
+                            <li><i class="fas fa-times"></i> Tidak ada akses awal</li>
+                        </ul>
+                        <button class="upgrade-btn" data-level="premium">Pilih Level Ini</button>
+                    </div>
+                    
+                    <div class="level-card">
+                        <h3>VIP</h3>
+                        <div class="level-price">Rp 99k<span>/bulan</span></div>
+                        <ul class="level-features">
+                            <li><i class="fas fa-check"></i> Akses semua konten</li>
+                            <li><i class="fas fa-check"></i> Kualitas video 4K</li>
+                            <li><i class="fas fa-check"></i> Tanpa iklan</li>
+                            <li><i class="fas fa-check"></i> Download tanpa batas</li>
+                            <li><i class="fas fa-check"></i> Akses awal 1 minggu</li>
+                        </ul>
+                        <button class="upgrade-btn" data-level="vip">Pilih Level Ini</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Login/Register Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Login ke KurogaAnimeHub</h2>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Username</label>
+                    <input type="text" id="username" required placeholder="Masukkan username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" required placeholder="Masukkan password">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-crown"></i> Pilih Level Akses</label>
+                    <div class="level-options">
+                        <div class="level-option selected" data-level="basic">
+                            <h4>Basic</h4>
+                            <p>Gratis dengan iklan</p>
+                        </div>
+                        <div class="level-option" data-level="premium">
+                            <h4>Premium</h4>
+                            <p>Rp 49.000/bulan</p>
+                        </div>
+                        <div class="level-option" data-level="vip">
+                            <h4>VIP</h4>
+                            <p>Rp 99.000/bulan</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login / Daftar
+                </button>
+                <p style="text-align: center; margin-top: 15px; color: var(--text-gray); font-size: 0.9rem;">
+                    Belum punya akun? Registrasi otomatis saat login pertama kali.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>KurogaAnimeHub</h3>
+                    <p style="color: var(--text-gray); line-height: 1.6;">Platform streaming anime terlengkap dengan berbagai level akses untuk pengalaman menonton terbaik. Nikmati dunia anime tanpa batas!</p>
+                    <div style="margin-top: 20px; display: flex; gap: 15px;">
+                        <a href="#" style="color: var(--primary-red); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--primary-red); font-size: 1.5rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: var(--primary-red); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--primary-red); font-size: 1.5rem;"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Menu</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Series</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Movies</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Trending</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Level Akses</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Level Akses</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-star"></i> Basic (Gratis)</a></li>
+                        <li><a href="#"><i class="fas fa-crown"></i> Premium</a></li>
+                        <li><a href="#"><i class="fas fa-gem"></i> VIP</a></li>
+                        <li><a href="#"><i class="fas fa-exchange-alt"></i> Bandingkan Level</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontak & Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-headset"></i> Bantuan 24/7</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Email Support</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Syarat & Ketentuan</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> Tentang Kami</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 KurogaAnimeHub. All rights reserved. | Dibuat dengan <i class="fas fa-heart" style="color: var(--primary-red);"></i> untuk para pecinta anime</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data Anime
+        const animeData = {
+            popular: [
+                { id: 1, title: "Attack on Titan: Final Season", type: "Series", episodes: 28, year: 2020, image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 2, title: "Demon Slayer: Kimetsu no Yaiba", type: "Series", episodes: 55, year: 2019, image: "https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 3, title: "Jujutsu Kaisen Season 2", type: "Series", episodes: 23, year: 2023, image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 4, title: "My Hero Academia Season 6", type: "Series", episodes: 25, year: 2022, image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 5, title: "Chainsaw Man", type: "Series", episodes: 12, year: 2022, image: "https://images.unsplash.com/photo-1639322537506-4d3d7be7d690?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 6, title: "Spy x Family Part 2", type: "Series", episodes: 13, year: 2022, image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" }
+            ],
+            series: [
+                { id: 7, title: "Bleach: Thousand-Year Blood War", type: "Series", episodes: 13, year: 2022, image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" },
+                { id: 8, title: "Vinland Saga Season 2", type: "Series", episodes: 24, year: 2023, image: "https://images.unsplash.com/photo-1618331833071-1c0c6ee3d19e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" },
+                { id: 9, title: "Mob Psycho 100 III", type: "Series", episodes: 12, year: 2022, image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" },
+                { id: 10, title: "One Piece: Wano Country", type: "Series", episodes: 150, year: 2019, image: "https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" },
+                { id: 11, title: "Blue Lock", type: "Series", episodes: 24, year: 2022, image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" },
+                { id: 12, title: "Hell's Paradise", type: "Series", episodes: 13, year: 2023, image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" }
+            ],
+            movies: [
+                { id: 13, title: "Demon Slayer: Mugen Train", type: "Movie", episodes: "Film", year: 2020, image: "https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 14, title: "Jujutsu Kaisen 0", type: "Movie", episodes: "Film", year: 2021, image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 15, title: "Suzume no Tojimari", type: "Movie", episodes: "Film", year: 2022, image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 16, title: "One Piece Film: Red", type: "Movie", episodes: "Film", year: 2022, image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 17, title: "The First Slam Dunk", type: "Movie", episodes: "Film", year: 2022, image: "https://images.unsplash.com/photo-1639322537506-4d3d7be7d690?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" },
+                { id: 18, title: "Howl's Moving Castle", type: "Movie", episodes: "Film", year: 2004, image: "https://images.unsplash.com/photo-1541562232579-512a21360020?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" }
+            ]
+        };
+
+        // User State
+        let currentUser = null;
+        let selectedLevel = "basic";
+
+        // DOM Elements
+        const animeGrid = document.getElementById('anime-grid');
+        const seriesGrid = document.getElementById('series-grid');
+        const moviesGrid = document.getElementById('movies-grid');
+        const loginBtn = document.getElementById('login-btn');
+        const loginModal = document.getElementById('login-modal');
+        const closeModal = document.getElementById('close-modal');
+        const loginForm = document.getElementById('login-form');
+        const levelOptions = document.querySelectorAll('.level-option');
+        const userLevelBadge = document.getElementById('user-level');
+        const submitBtn = document.getElementById('submit-btn');
+        const modalTitle = document.getElementById('modal-title');
+        const particlesContainer = document.getElementById('particles');
+        const upgradeButtons = document.querySelectorAll('.upgrade-btn');
+
+        // Generate Background Particles
+        function createParticles() {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                // Random color
+                const colors = ['#e63946', '#7209b7', '#3a0ca3', '#4361ee'];
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random opacity
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Generate Anime Cards
+        function generateAnimeCards(animeList, container) {
+            container.innerHTML = '';
+            animeList.forEach(anime => {
+                const card = document.createElement('div');
+                card.className = 'anime-card';
+                card.innerHTML = `
+                    <img src="${anime.image}" alt="${anime.title}" loading="lazy">
+                    <div class="anime-info">
+                        <h3 class="anime-title">${anime.title}</h3>
+                        <div class="anime-meta">
+                            <span>${anime.year}</span>
+                            <span>${anime.type === 'Series' ? `${anime.episodes} eps` : 'Movie'}</span>
+                        </div>
+                        <div class="anime-type">${anime.type}</div>
+                        <button class="watch-btn" data-id="${anime.id}">
+                            <i class="fas fa-play"></i> Tonton Sekarang
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Add event listeners to watch buttons
+            document.querySelectorAll('.watch-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    handleWatchClick(this.dataset.id);
+                });
+            });
+        }
+
+        // Initialize anime cards and particles
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            generateAnimeCards(animeData.popular, animeGrid);
+            generateAnimeCards(animeData.series, seriesGrid);
+            generateAnimeCards(animeData.movies, moviesGrid);
+            
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('kurogaUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserUI();
+            }
+            
+            // Add hover effect to anime cards
+            document.querySelectorAll('.anime-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.03)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Modal Functions
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // If user is logged in, change modal title
+            if (currentUser) {
+                modalTitle.textContent = `Akun: ${currentUser.username}`;
+                submitBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Ganti Level';
+            } else {
+                modalTitle.textContent = 'Login ke KurogaAnimeHub';
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login / Daftar';
+            }
+        });
+
+        closeModal.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        loginModal.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Level Selection in Modal
+        levelOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                levelOptions.forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+                selectedLevel = option.dataset.level;
+            });
+        });
+
+        // Upgrade buttons in level comparison
+        upgradeButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const level = this.dataset.level;
+                selectedLevel = level;
+                
+                // Update level selection in modal
+                levelOptions.forEach(opt => opt.classList.remove('selected'));
+                document.querySelector(`.level-option[data-level="${level}"]`).classList.add('selected');
+                
+                // Open login modal
+                loginModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                
+                if (!currentUser) {
+                    modalTitle.textContent = 'Daftar ke KurogaAnimeHub';
+                    submitBtn.innerHTML = `<i class="fas fa-user-plus"></i> Daftar Level ${level.toUpperCase()}`;
+                }
+            });
+        });
+
+        // Login/Register Form Submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                showNotification('Mohon isi username dan password', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('Password minimal 6 karakter', 'error');
+                return;
+            }
+            
+            // Simulate login/registration with animation
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                // Save user data
+                currentUser = {
+                    username,
+                    level: selectedLevel,
+                    joinDate: new Date().toLocaleDateString('id-ID'),
+                    avatar: `https://ui-avatars.com/api/?name=${username}&background=e63946&color=fff&bold=true`
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('kurogaUser', JSON.stringify(currentUser));
+                
+                // Update UI
+                updateUserUI();
+                
+                // Close modal
+                loginModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                
+                // Reset form
+                loginForm.reset();
+                levelOptions.forEach(opt => opt.classList.remove('selected'));
+                levelOptions[0].classList.add('selected');
+                selectedLevel = "basic";
+                
+                // Show success message with animation
+                showNotification(`Selamat datang ${username}! Anda sekarang memiliki akses level ${selectedLevel.toUpperCase()}.`, 'success');
+                
+                // Reset button
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login / Daftar';
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+
+        // Update User UI
+        function updateUserUI() {
+            if (currentUser) {
+                loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.username}`;
+                userLevelBadge.textContent = currentUser.level.charAt(0).toUpperCase() + currentUser.level.slice(1);
+                userLevelBadge.className = `level-badge level-${currentUser.level}`;
+                modalTitle.textContent = `Akun: ${currentUser.username}`;
+                submitBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Ganti Level';
+                
+                // Add user avatar to badge
+                loginBtn.style.backgroundImage = `url(${currentUser.avatar})`;
+                loginBtn.style.backgroundSize = '30px';
+                loginBtn.style.backgroundRepeat = 'no-repeat';
+                loginBtn.style.backgroundPosition = '10px center';
+                loginBtn.style.paddingLeft = '50px';
+            } else {
+                loginBtn.innerHTML = '<i class="fas fa-user"></i> Login';
+                userLevelBadge.textContent = 'Basic';
+                userLevelBadge.className = 'level-badge level-basic';
+                modalTitle.textContent = 'Login ke KurogaAnimeHub';
+                submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login / Daftar';
+                
+                // Remove avatar background
+                loginBtn.style.backgroundImage = '';
+                loginBtn.style.paddingLeft = '28px';
+            }
+        }
+
+        // Navigation active state
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-links a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Scroll to section with animation
+                const sectionId = this.id.replace('-link', '');
+                if (sectionId === 'home') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else if (sectionId === 'levels') {
+                    document.getElementById('level-section').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                } else {
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        section.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        const searchButton = document.querySelector('.search-box button');
+        
+        searchButton.addEventListener('click', () => {
+            performSearch();
+        });
+        
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        function performSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            if (query) {
+                // Show searching animation
+                searchButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mencari...';
+                
+                setTimeout(() => {
+                    // Simulate search results
+                    const results = [];
+                    for (const category in animeData) {
+                        animeData[category].forEach(anime => {
+                            if (anime.title.toLowerCase().includes(query)) {
+                                results.push(anime);
+                            }
+                        });
+                    }
+                    
+                    if (results.length > 0) {
+                        // Show results in popular section
+                        generateAnimeCards(results.slice(0, 6), animeGrid);
+                        document.getElementById('popular-anime').scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        showNotification(`Ditemukan ${results.length} hasil untuk "${query}"`, 'success');
+                    } else {
+                        showNotification(`Tidak ditemukan hasil untuk "${query}"`, 'error');
+                    }
+                    
+                    // Reset search button
+                    searchButton.innerHTML = '<i class="fas fa-search"></i> Cari';
+                    searchInput.value = '';
+                }, 1000);
+            }
+        }
+
+        // Handle watch button click
+        function handleWatchClick(animeId) {
+            if (!currentUser) {
+                showNotification('Silakan login terlebih dahulu untuk menonton anime!', 'error');
+                loginModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+                return;
+            }
+            
+            // Find anime by ID
+            let anime = null;
+            for (const category in animeData) {
+                const found = animeData[category].find(a => a.id == animeId);
+                if (found) {
+                    anime = found;
+                    break;
+                }
+            }
+            
+            if (!anime) return;
+            
+            // Check access based on level
+            let allowed = false;
+            let message = '';
+            
+            switch(currentUser.level) {
+                case 'basic':
+                    allowed = Math.random() > 0.4; // 60% chance
+                    message = allowed 
+                        ? `Memulai streaming: ${anime.title}`
+                        : `"${anime.title}" hanya tersedia untuk level Premium atau VIP. Upgrade level Anda untuk mengakses semua konten!`;
+                    break;
+                case 'premium':
+                    allowed = Math.random() > 0.1; // 90% chance
+                    message = allowed 
+                        ? `Memulai streaming: ${anime.title} (1080p)`
+                        : `"${anime.title}" hanya tersedia untuk level VIP. Upgrade ke VIP untuk akses penuh!`;
+                    break;
+                case 'vip':
+                    allowed = true; // 100% chance
+                    message = `Memulai streaming: ${anime.title} (4K Ultra HD)`;
+                    break;
+            }
+            
+            if (allowed) {
+                // Show streaming simulation
+                const modal = document.createElement('div');
+                modal.className = 'modal-overlay';
+                modal.style.display = 'flex';
+                modal.innerHTML = `
+                    <div class="modal" style="max-width: 800px;">
+                        <div class="modal-header">
+                            <h2>${anime.title}</h2>
+                            <button class="close-modal" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                        </div>
+                        <div style="text-align: center; padding: 30px;">
+                            <div style="width: 100%; height: 400px; background: #000; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                                <div style="text-align: center;">
+                                    <i class="fas fa-play-circle" style="font-size: 4rem; color: #e63946; margin-bottom: 15px;"></i>
+                                    <p>Streaming ${anime.title}...</p>
+                                    <p style="color: #adb5bd; font-size: 0.9rem;">Level: ${currentUser.level.toUpperCase()}</p>
+                                </div>
+                            </div>
+                            <p>Ini adalah simulasi player streaming. (Sistem streaming penuh akan diimplementasikan dengan backend)</p>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+                
+                // Auto remove after 5 seconds for simulation
+                setTimeout(() => {
+                    if (modal.parentElement) {
+                        modal.remove();
+                        showNotification(`Streaming ${anime.title} berhasil dimulai!`, 'success');
+                    }
+                }, 5000);
+            } else {
+                showNotification(message, 'error');
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type) {
+            // Remove existing notifications
+            const existingNotif = document.querySelector('.notification');
+            if (existingNotif) existingNotif.remove();
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            // Style the notification
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #4CAF50, #2E7D32)' : 'linear-gradient(135deg, #f44336, #c62828)'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                z-index: 9999;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                animation: slideInRight 0.3s, fadeOut 0.3s 2.7s;
+                max-width: 400px;
+            `;
+            
+            // Add keyframes for animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Logout functionality (hidden in user menu)
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('kurogaUser');
+            updateUserUI();
+            showNotification('Anda telah logout dari KurogaAnimeHub', 'success');
+        }
+
+        // Add logout option to login button on right-click
+        loginBtn.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            if (currentUser) {
+                if (confirm(`Logout dari akun ${currentUser.username}?`)) {
+                    logout();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
